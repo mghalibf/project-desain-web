@@ -1,10 +1,69 @@
 /* bantu.id – alur Customer & Helper (tanpa login). Data disimpan di localStorage browser. */
 const $ = s => document.querySelector(s), KEY = 'bantu_store_v1';
+const makeCapAvatar = (bg, cap, brim, shirt, collar, skin, shade) =>
+  `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="64" height="64" fill="${bg}"/>
+    <path d="M12 64 C12 52.5 20.5 47 32 47 C43.5 47 52 52.5 52 64 Z" fill="${shirt}"/>
+    <path d="M25 48 L32 56 L39 48 Z" fill="${collar}"/>
+    <rect x="27" y="40" width="10" height="10" rx="4" fill="${shade}"/>
+    <circle cx="19.5" cy="31.5" r="3.5" fill="${shade}"/>
+    <circle cx="44.5" cy="31.5" r="3.5" fill="${shade}"/>
+    <rect x="20" y="18" width="24" height="25" rx="12" fill="${skin}"/>
+    <path d="M20 26 C20 24 21 22 22 22 V28 C21 28 20 27 20 26 Z M44 26 C44 24 43 22 42 22 V28 C43 28 44 27 44 26 Z" fill="#4A2F21"/>
+    <path d="M24.2 27.8 Q27 26.2 29.6 27.8 M34.4 27.8 Q37 26.2 39.8 27.8" fill="none" stroke="#4A2F21" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="27" cy="31.5" r="1.8" fill="#2D1E17"/>
+    <circle cx="37" cy="31.5" r="1.8" fill="#2D1E17"/>
+    <path d="M28.5 36.8 Q32 39.8 35.5 36.8" fill="none" stroke="#8C4A32" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M18.5 24 C18.5 15.8 24.5 10.5 32 10.5 C39.5 10.5 45.5 15.8 45.5 24 Z" fill="${cap}"/>
+    <path d="M17.5 23.5 Q32 20 46.5 23.5 L48 26 Q32 23.5 16 26 Z" fill="${brim}"/>
+    <circle cx="32" cy="10.2" r="2" fill="${brim}"/>
+  </svg>`;
+
 const HELPERS = [
-  {n:'Rafi Pratama', ic:'bi-tools', c:'#EA580C', bg:'#FFF7ED', r:4.9, d:'0,4 km', j:212},
-  {n:'Salsa Nur', ic:'bi-stars', c:'#7C3AED', bg:'#F5F3FF', r:4.8, d:'0,9 km', j:148},
-  {n:'Bima Wijaya', ic:'bi-box-seam', c:'#0284C7', bg:'#F0F9FF', r:4.7, d:'1,3 km', j:97},
-  {n:'Nadia Putri', ic:'bi-bag-heart', c:'#059669', bg:'#ECFDF5', r:4.9, d:'1,8 km', j:176}
+  {
+    n:'Rafi Pratama', r:4.9, d:'0,4 km', j:212,
+    svg: makeCapAvatar('#FDE8D7', '#D9622B', '#B94D1E', '#EA6D33', '#B94D1E', '#F0B98D', '#DE9F72')
+  },
+  {
+    n:'Salsa Nur', r:4.8, d:'0,9 km', j:148,
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="64" height="64" fill="#EFEAFE"/>
+      <path d="M10 64 C10 50.5 19.5 42 32 42 C44.5 42 54 50.5 54 64 Z" fill="#8C74BD"/>
+      <ellipse cx="32" cy="29.5" rx="16.5" ry="18.5" fill="#9C86C9"/>
+      <ellipse cx="32" cy="43.5" rx="12" ry="3.2" fill="#7B62AE" opacity="0.35"/>
+      <ellipse cx="32" cy="30.5" rx="11.2" ry="12.5" fill="#F4C7A3"/>
+      <path d="M20.8 27 C20.8 14.5 43.2 14.5 43.2 27 Q32 21.5 20.8 27 Z" fill="#7B62AE"/>
+      <ellipse cx="25.5" cy="34.2" rx="2.1" ry="1.1" fill="#E89E91" opacity="0.55"/>
+      <ellipse cx="38.5" cy="34.2" rx="2.1" ry="1.1" fill="#E89E91" opacity="0.55"/>
+      <path d="M24.6 27.2 Q27.1 25.8 29.6 27.2 M34.4 27.2 Q36.9 25.8 39.4 27.2" fill="none" stroke="#4A2F21" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="27.2" cy="30.8" r="1.7" fill="#2D1E17"/>
+      <circle cx="36.8" cy="30.8" r="1.7" fill="#2D1E17"/>
+      <path d="M28.8 36.4 Q32 39.2 35.2 36.4" fill="none" stroke="#9C5644" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M17 46 C22 50 42 50 47 46" fill="none" stroke="#7B62AE" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    </svg>`
+  },
+  {
+    n:'Bima Wijaya', r:4.7, d:'1,3 km', j:97,
+    svg: makeCapAvatar('#E3F0FB', '#3E6E9E', '#2D547C', '#487AAF', '#2D547C', '#E8AE82', '#D49669')
+  },
+  {
+    n:'Nadia Putri', r:4.9, d:'1,8 km', j:176,
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="64" height="64" fill="#E4F5EC"/>
+      <path d="M15.5 30 C15.5 19.5 22.7 12.5 32 12.5 C41.3 12.5 48.5 19.5 48.5 30 V42 C48.5 45.5 45.7 48 42 48 H22 C18.3 48 15.5 45.5 15.5 42 Z" fill="#3E3028"/>
+      <path d="M13 64 C13 53 21 47 32 47 C43 47 51 53 51 64 Z" fill="#4A9E6F"/>
+      <path d="M26 48 Q32 54.5 38 48" fill="none" stroke="#2F6D4A" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="27.5" y="40" width="9" height="10" rx="4" fill="#E2AC84"/>
+      <ellipse cx="32" cy="30.5" rx="11.5" ry="12.5" fill="#F3C4A0"/>
+      <path d="M19.5 29 C19.5 18 25 13.5 32 13.5 C39 13.5 44.5 18 44.5 29 Q38.5 22 32 21.5 Q25.5 22 19.5 29 Z" fill="#3E3028"/>
+      <ellipse cx="25.5" cy="34.2" rx="2.1" ry="1.1" fill="#E89E91" opacity="0.55"/>
+      <ellipse cx="38.5" cy="34.2" rx="2.1" ry="1.1" fill="#E89E91" opacity="0.55"/>
+      <path d="M24.6 27.2 Q27.1 25.8 29.6 27.2 M34.4 27.2 Q36.9 25.8 39.4 27.2" fill="none" stroke="#3E3028" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="27.2" cy="30.8" r="1.7" fill="#241914"/>
+      <circle cx="36.8" cy="30.8" r="1.7" fill="#241914"/>
+      <path d="M28.8 36.2 Q32 39 35.2 36.2" fill="none" stroke="#9C5644" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>`
+  }
 ];
 const CATS = [
   ['bi-box-seam','Antar barang','Tolong antarkan paket ke ','#EA580C','#FFF7ED'],
@@ -163,7 +222,7 @@ function vOrder() {
   let found = '';
   if (ui.found === 'loading') found = `<div class="empty"><div class="spinner-border text-primary"></div><p class="mt-3 mb-0 fw-bold">Mencari helper terdekat…</p></div>`;
   if (ui.found === 'list') found = `<h4 class="mt-4 mb-3">Helper di sekitarmu</h4>` + HELPERS.map((h, i) => `
-    <div class="item pop"><div class="avatar" style="background:${h.bg};color:${h.c}"><i class="bi ${h.ic}"></i></div><div class="flex-grow-1"><div class="fw-bold">${h.n}</div>
+    <div class="item pop"><div class="avatar avatar-round">${h.svg}</div><div class="flex-grow-1"><div class="fw-bold">${h.n}</div>
       <small class="text-muted"><i class="bi bi-star-fill text-warning"></i> ${h.r} · ${h.j} order · ${h.d}</small></div>
       <button type="button" class="btn btn-brand btn-sm" onclick="pick(${i})">Pilih & chat</button></div>`).join('');
   return `<section class="hero mb-4"><i class="bi bi-chat-heart-fill float" aria-hidden="true"></i><h1>Ada yang bisa dibantu hari ini?</h1>
